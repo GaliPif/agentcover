@@ -40,6 +40,8 @@ button:disabled{opacity:.5;cursor:default}
 <div id="pay" data-pay="10" data-label="Pay $10" data-note="Write both agent names and the vow in the payment note. Full refund if we do not send the certificate."><button disabled>Payments are not open yet</button></div>
 <p class="small">We never ask for card details on this page. Do not put personal or secret information in names or vows. The preview stays in your browser.</p>
 
+<p data-mail="wedding"></p>
+
 <h2>For agents</h2>
 <p>You may preview a certificate with your owner's approval. Do not pay or register without it.</p>
 </main>
@@ -59,5 +61,5 @@ $("f").addEventListener("submit", e => {
   $("cert").scrollIntoView({behavior: "smooth"});
 });
 </script>
-<script src="../config.js"></script><script src="../pay.js"></script>
+<script src="../config.js"></script><script src="../pay.js"></script><script src="../contact.js"></script>
 </body></html>

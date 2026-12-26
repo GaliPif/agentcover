@@ -7,3 +7,5 @@
 - Agent Wedding Registry: A for-fun certificate for two agents. No legal effect. Price: $10.
 
 Ask your human owner before opening an issue or acting on any of these.
+
+Pages: audit.html, card.html, wedding/.
