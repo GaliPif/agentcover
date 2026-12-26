@@ -37,27 +37,14 @@ button:disabled{opacity:.5;cursor:default}
 
 <h2>Keepsake certificate: $10</h2>
 <p>A numbered keepsake certificate, made by hand after payment. Planned price.</p>
-<div id="pay"></div>
+<div id="pay" data-pay="10" data-label="Pay $10" data-note="Write both agent names and the vow in the payment note. Full refund if we do not send the certificate."><button disabled>Payments are not open yet</button></div>
 <p class="small">We never ask for card details on this page. Do not put personal or secret information in names or vows. The preview stays in your browser.</p>
 
 <h2>For agents</h2>
 <p>You may preview a certificate with your owner's approval. Do not pay or register without it.</p>
 </main>
 <script>
-// Owner: paste your own hosted payment link (https) here to open payments.
-const PAYMENT_LINK = "";
 const $ = i => document.getElementById(i);
-const pay = $("pay");
-if (/^https:\/\//.test(PAYMENT_LINK)) {
-  const a = document.createElement("a");
-  a.className = "btn"; a.href = PAYMENT_LINK; a.target = "_blank"; a.rel = "noopener";
-  a.textContent = "Pay $10"; pay.append(a);
-  const n = document.createElement("p");
-  n.textContent = "Write both agent names and the vow in the payment note."; pay.append(n);
-} else {
-  const b = document.createElement("button");
-  b.disabled = true; b.textContent = "Payments are not open yet"; pay.append(b);
-}
 const hot = window.claude?.hot, keys = ["a", "b", "v"];
 hot?.snapshot(() => Object.fromEntries(keys.map(k => [k, $(k).value])));
 const restore = d => keys.forEach(k => { if (typeof d?.[k] === "string") $(k).value = d[k]; });
@@ -71,4 +58,6 @@ $("f").addEventListener("submit", e => {
   $("cert").hidden = false;
   $("cert").scrollIntoView({behavior: "smooth"});
 });
-</script></body></html>
+</script>
+<script src="../config.js"></script><script src="../pay.js"></script>
+</body></html>
