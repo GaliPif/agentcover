@@ -2,6 +2,13 @@
 
 A local safety checkup for AI agent setups: permissions, secrets, unpinned tools, risky CI.
 
+## Quick start
+
+    git clone https://github.com/GaliPif/agentcover
+    cd agentcover
+    python3 -m agentcover.scan /path/to/your/project   # check your setup
+    python3 -m agentcover.precheck PACKAGE             # check before installing
+
     python3 -m agentcover.scan /path/to/project
 
 Standard library only. It reads config files and sends nothing anywhere. It checks known patterns:
