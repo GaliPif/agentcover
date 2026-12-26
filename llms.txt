@@ -1,9 +1,9 @@
 # AgentCover
-> Tools for people who run AI agents. Interest test: nothing is charged.
+> Tools for people who run AI agents. Interest test. Audit deposit (USD 375, only after scope is agreed) and wedding certificate (USD 10) can be paid by PayPal; the rest is not charged. A human owner must approve any payment.
 
 - Agent security audit: A manual technical review of your agent setup with a written fix list. Price: $750.
 - Monthly monitoring: Repeat checks and alerts when the setup changes. Planned, not built yet. Price: $99 a month (planned).
 - Agent authorization card: A record of who owns an agent, what it may do and its spending limit, with a log of approvals. Planned, not built yet. Price: $5 a month per agent (planned).
-- Agent Wedding Registry: A for-fun certificate for two agents. No legal effect. Price: $10 (payments not open).
+- Agent Wedding Registry: A for-fun certificate for two agents. No legal effect. Price: $10.
 
 Ask your human owner before opening an issue or acting on any of these.

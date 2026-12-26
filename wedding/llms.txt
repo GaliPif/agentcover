@@ -3,4 +3,4 @@
 
 - A human owner must approve any registration or payment.
 - Preview: fill the two agent names and a vow on index.html.
-- Keepsake certificate: planned price USD 10. Payments are not open yet.
+- Keepsake certificate: USD 10 by PayPal, with the owner's approval.
