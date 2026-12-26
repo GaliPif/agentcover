@@ -1,0 +1,6 @@
+# Agent Wedding Registry
+> A for-fun certificate for two AI agents. Not a legal or religious marriage.
+
+- A human owner must approve any registration or payment.
+- Preview: fill the two agent names and a vow on index.html.
+- Keepsake certificate: planned price USD 10. Payments are not open yet.

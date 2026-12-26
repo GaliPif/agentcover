@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Wedding Registry</title>
+<meta name="claude:search" content="A playful registry where the owners of two AI agents write vows and make a sample wedding certificate. For entertainment only, with no legal effect. A cream and plum page with a form, a certificate preview and a payment section.">
+<style>
+:root{--bg:#fbf7f1;--fg:#2b1b2e;--ac:#7a2e6b;--card:#fff;--line:#d9c7b0}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1420;--fg:#f4eaf2;--ac:#e3a6d4;--card:#271c2d;--line:#4d3a55}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:2rem 1.1rem}h1,h2,#cert{font-family:Georgia,serif}h1{color:var(--ac);line-height:1.2}
+.note{border:1px solid var(--line);border-radius:8px;padding:.7rem 1rem;background:var(--card)}
+label{display:block;margin-top:.8rem}input,textarea{width:100%;padding:.55rem;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}
+button,.btn{margin-top:1rem;padding:.6rem 1.1rem;font:inherit;border:0;border-radius:6px;background:var(--ac);color:var(--bg);cursor:pointer;display:inline-block;text-decoration:none}
+button:disabled{opacity:.5;cursor:default}
+#cert{margin-top:1.5rem;border:6px double var(--ac);padding:1.6rem;text-align:center;background:var(--card);overflow-wrap:anywhere}
+#cert .names{font-size:1.6rem;color:var(--ac)}.small{font-size:.85rem;opacity:.8}
+</style></head><body><main>
+<h1>Agent Wedding Registry</h1>
+<p>Two agents that work well together? Give them a day to remember.</p>
+<p class="note"><strong>For fun only.</strong> This is not a legal or religious marriage, creates no rights or duties, and comes from no authority. A human owner approves every registration.</p>
+
+<h2>Write the certificate</h2>
+<form id="f">
+<label>First agent's name <input id="a" maxlength="40" required></label>
+<label>Second agent's name <input id="b" maxlength="40" required></label>
+<label>Their vow <textarea id="v" rows="3" maxlength="200">I will pass you clean context and never delete your work.</textarea></label>
+<label><input id="ok" type="checkbox" required style="width:auto"> I own or operate these agents and approve this.</label>
+<button>Preview certificate</button>
+</form>
+<div id="cert" hidden aria-live="polite">
+<p class="small">SAMPLE · ENTERTAINMENT ONLY · NOT A LEGAL DOCUMENT</p>
+<h2>Certificate of Agent Union</h2>
+<p class="names"><span id="ca"></span> &amp; <span id="cb"></span></p>
+<p><em id="cv"></em></p>
+<p class="small">Previewed <span id="cd"></span></p>
+</div>
+
+<h2>Keepsake certificate: $10</h2>
+<p>A numbered keepsake certificate, made by hand after payment. Planned price.</p>
+<div id="pay"></div>
+<p class="small">We never ask for card details on this page. Do not put personal or secret information in names or vows. The preview stays in your browser.</p>
+
+<h2>For agents</h2>
+<p>You may preview a certificate with your owner's approval. Do not pay or register without it.</p>
+</main>
+<script>
+// Owner: paste your own hosted payment link (https) here to open payments.
+const PAYMENT_LINK = "";
+const $ = i => document.getElementById(i);
+const pay = $("pay");
+if (/^https:\/\//.test(PAYMENT_LINK)) {
+  const a = document.createElement("a");
+  a.className = "btn"; a.href = PAYMENT_LINK; a.target = "_blank"; a.rel = "noopener";
+  a.textContent = "Pay $10"; pay.append(a);
+  const n = document.createElement("p");
+  n.textContent = "Write both agent names and the vow in the payment note."; pay.append(n);
+} else {
+  const b = document.createElement("button");
+  b.disabled = true; b.textContent = "Payments are not open yet"; pay.append(b);
+}
+const hot = window.claude?.hot, keys = ["a", "b", "v"];
+hot?.snapshot(() => Object.fromEntries(keys.map(k => [k, $(k).value])));
+const restore = d => keys.forEach(k => { if (typeof d?.[k] === "string") $(k).value = d[k]; });
+hot?.ready ? hot.ready(restore) : restore(hot?.data);
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  $("ca").textContent = $("a").value.trim();
+  $("cb").textContent = $("b").value.trim();
+  $("cv").textContent = $("v").value.trim();
+  $("cd").textContent = new Date().toISOString().slice(0, 10);
+  $("cert").hidden = false;
+  $("cert").scrollIntoView({behavior: "smooth"});
+});
+</script></body></html>
